@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Little Christmas Story For You</title>
+  <meta name="description" content="A vintage Christmas storybook letter celebrating Merry Christmas and our December 25 Monthsary.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!--
+    ==========================================================================
+    CUSTOMIZATION GUIDE
+    Everything in this gift is pure HTML & CSS (zero JavaScript).
+    To personalize:
+      1. Search for "My Dearest Love" to add your partner's name or nickname.
+      2. Search for "Forever Yours" to add your own name.
+      3. Search for "Our Little Story" or "December 25" to adjust the date/year.
+      4. Colors and fonts live cleanly in :root inside styles.css.
+    ==========================================================================
+  -->
+
+  <!-- Hidden CSS-only state machine controlling which page of the book is open -->
+  <input class="state-radio sr-only" type="radio" name="storybook-page" id="page-cover" checked>
+  <input class="state-radio sr-only" type="radio" name="storybook-page" id="page-ch1">
+  <input class="state-radio sr-only" type="radio" name="storybook-page" id="page-ch2">
+  <input class="state-radio sr-only" type="radio" name="storybook-page" id="page-finale">
+
+  <!-- Ambient storybook atmosphere (background glow shifts softly per chapter) -->
+  <div class="ambient-backdrop" aria-hidden="true">
+    <div class="ambient-glow ambient-glow--hearth"></div>
+    <div class="ambient-glow ambient-glow--pine"></div>
+    <div class="ambient-glow ambient-glow--starlight"></div>
+    <div class="wood-grain"></div>
+    <div class="table-vignette"></div>
+  </div>
+
+  <!-- Soft CSS snowfall layers -->
+  <div class="snowfall" aria-hidden="true">
+    <span class="flake flake--1"></span>
+    <span class="flake flake--2"></span>
+    <span class="flake flake--3"></span>
+    <span class="flake flake--4"></span>
+    <span class="flake flake--5"></span>
+    <span class="flake flake--6"></span>
+    <span class="flake flake--7"></span>
+    <span class="flake flake--8"></span>
+    <span class="flake flake--9"></span>
+    <span class="flake flake--10"></span>
+    <span class="flake flake--11"></span>
+    <span class="flake flake--12"></span>
+    <span class="flake flake--13"></span>
+    <span class="flake flake--14"></span>
+    <span class="flake flake--15"></span>
+    <span class="flake flake--16"></span>
+    <span class="flake flake--17"></span>
+    <span class="flake flake--18"></span>
+    <span class="flake flake--19"></span>
+    <span class="flake flake--20"></span>
+    <span class="flake flake--21"></span>
+    <span class="flake flake--22"></span>
+    <span class="flake flake--23"></span>
+    <span class="flake flake--24"></span>
+  </div>
+
+  <!-- Vintage overhead string lights -->
+  <header class="fairy-lights" aria-hidden="true">
+    <svg class="lights-cord" viewBox="0 0 1440 70" preserveAspectRatio="none">
+      <path d="M-10,10 Q180,58 360,18 T720,22 T1080,18 T1450,14" fill="none" stroke="#2c1d16" stroke-width="2.5"/>
+    </svg>
+    <div class="bulbs">
+      <span class="bulb bulb--amber bulb--1"></span>
+      <span class="bulb bulb--cream bulb--2"></span>
+      <span class="bulb bulb--ruby bulb--3"></span>
+      <span class="bulb bulb--gold bulb--4"></span>
+      <span class="bulb bulb--cream bulb--5"></span>
+      <span class="bulb bulb--amber bulb--6"></span>
+      <span class="bulb bulb--pine bulb--7"></span>
+      <span class="bulb bulb--gold bulb--8"></span>
+      <span class="bulb bulb--ruby bulb--9"></span>
+      <span class="bulb bulb--cream bulb--10"></span>
+      <span class="bulb bulb--amber bulb--11"></span>
+      <span class="bulb bulb--gold bulb--12"></span>
+    </div>
+  </header>
+
+  <!-- Corner pine sprigs framing the reading table on larger screens -->
+  <div class="table-greenery table-greenery--left" aria-hidden="true">
+    <svg viewBox="0 0 260 220" fill="none">
+      <path d="M-10,20 C45,45 100,82 185,155" stroke="#14291d" stroke-width="5" stroke-linecap="round"/>
+      <g stroke="#1f4430" stroke-width="3" stroke-linecap="round">
+        <path d="M18,34 L48,14"/><path d="M18,34 L8,68"/><path d="M36,44 L72,22"/><path d="M36,44 L24,86"/>
+        <path d="M58,56 L98,32"/><path d="M58,56 L42,102"/><path d="M80,72 L124,48"/><path d="M80,72 L64,122"/>
+        <path d="M104,90 L148,66"/><path d="M104,90 L90,140"/><path d="M128,110 L174,88"/><path d="M128,110 L116,158"/>
+        <path d="M154,130 L198,112"/><path d="M154,130 L146,174"/><path d="M174,148 L216,142"/><path d="M174,148 L178,186"/>
+      </g>
+      <g stroke="#2f5f42" stroke-width="2" stroke-linecap="round" opacity="0.75">
+        <path d="M30,38 L62,24"/><path d="M68,62 L112,44"/><path d="M116,98 L158,78"/><path d="M142,120 L188,104"/>
+        <path d="M46,50 L36,92"/><path d="M92,82 L82,130"/><path d="M138,118 L130,164"/>
+      </g>
+      <circle cx="52" cy="52" r="7" fill="#8b1e2d"/>
+      <circle cx="64" cy="48" r="6" fill="#a82638"/>
+      <circle cx="58" cy="62" r="6" fill="#6f1622"/>
+      <circle cx="50" cy="50" r="2" fill="#e89a9e" opacity="0.7"/>
+      <circle cx="62" cy="46" r="1.8" fill="#e89a9e" opacity="0.7"/>
+      <circle cx="132" cy="112" r="6.5" fill="#8b1e2d"/>
+      <circle cx="144" cy="108" r="5.5" fill="#a82638"/>
+      <circle cx="138" cy="121" r="5.5" fill="#6f1622"/>
+      <circle cx="130" cy="110" r="1.8" fill="#e89a9e" opacity="0.65"/>
+    </svg>
+  </div>
+  <div class="table-greenery table-greenery--right" aria-hidden="true">
+    <svg viewBox="0 0 260 220" fill="none">
+      <path d="M-10,20 C45,45 100,82 185,155" stroke="#14291d" stroke-width="5" stroke-linecap="round"/>
+      <g stroke="#1f4430" stroke-width="3" stroke-linecap="round">
+        <path d="M18,34 L48,14"/><path d="M18,34 L8,68"/><path d="M36,44 L72,22"/><path d="M36,44 L24,86"/>
+        <path d="M58,56 L98,32"/><path d="M58,56 L42,102"/><path d="M80,72 L124,48"/><path d="M80,72 L64,122"/>
+        <path d="M104,90 L148,66"/><path d="M104,90 L90,140"/><path d="M128,110 L174,88"/><path d="M128,110 L116,158"/>
+        <path d="M154,130 L198,112"/><path d="M154,130 L146,174"/><path d="M174,148 L216,142"/><path d="M174,148 L178,186"/>
+      </g>
+      <g stroke="#2f5f42" stroke-width="2" stroke-linecap="round" opacity="0.75">
+        <path d="M30,38 L62,24"/><path d="M68,62 L112,44"/><path d="M116,98 L158,78"/><path d="M142,120 L188,104"/>
+        <path d="M46,50 L36,92"/><path d="M92,82 L82,130"/><path d="M138,118 L130,164"/>
+      </g>
+      <circle cx="96" cy="84" r="6.5" fill="#d4af5f"/>
+      <circle cx="107" cy="80" r="5" fill="#ecd28a"/>
+      <circle cx="102" cy="94" r="5" fill="#9e7b31"/>
+      <circle cx="94" cy="82" r="1.8" fill="#fff7dd" opacity="0.8"/>
+    </svg>
+  </div>
+
+  <!-- Main Stage -->
+  <main class="stage" aria-label="A Little Christmas Story For You — Interactive Storybook">
+    <!-- Top Silk Ribbon Chapter Switcher -->
+    <nav class="chapter-nav" aria-label="Storybook chapters">
+      <label class="nav-ribbon nav-ribbon--cover" for="page-cover">Cover</label>
+      <label class="nav-ribbon nav-ribbon--ch1" for="page-ch1">Chapter I · Christmas</label>
+      <label class="nav-ribbon nav-ribbon--ch2" for="page-ch2">Chapter II · Monthsary</label>
+      <label class="nav-ribbon nav-ribbon--finale" for="page-finale">Final Page</label>
+    </nav>
+
+    <!-- 3D Heirloom Book Container -->
+    <div class="book-viewport">
+      <div class="book">
+        <!-- Cast shadow on the table beneath the book -->
+        <div class="book-shadow" aria-hidden="true"></div>
+
+        <!-- Physical gilded page-edge thickness behind the open spread -->
+        <div class="book-base-left" aria-hidden="true"></div>
+        <div class="book-base-right" aria-hidden="true"></div>
+
+        <!-- Hanging silk bookmark ribbons peeking beneath the bottom edge -->
+        <div class="silk-bookmarks" aria-hidden="true">
+          <span class="bookmark-tail bookmark-tail--burgundy"></span>
+          <span class="bookmark-tail bookmark-tail--gold"></span>
+          <span class="bookmark-tail bookmark-tail--pine"></span>
+        </div>
+
+        <!-- Center leather spine crease visible when open -->
+        <div class="book-spine" aria-hidden="true"></div>
+
+        <!-- ================================================================
+             LEAF 1: Front Hardcover (front) + Chapter I Left Frontispiece (back)
+             When #page-cover is checked, front cover faces the reader.
+             When any chapter is checked, Leaf 1 swings open to -180deg!
+             ================================================================ -->
+        <section class="leaf leaf--cover" aria-label="Book cover and Christmas frontispiece">
+          <!-- FRONT: Vintage Velvet Christmas Book Cover -->
+          <div class="face face--front cover-face">
+            <div class="cover-texture" aria-hidden="true"></div>
+            <div class="cover-spine-band" aria-hidden="true"></div>
+
+            <!-- Brass corner protectors -->
+            <span class="brass-corner brass-corner--tl" aria-hidden="true"></span>
+            <span class="brass-corner brass-corner--tr" aria-hidden="true"></span>
+            <span class="brass-corner brass-corner--bl" aria-hidden="true"></span>
+            <span class="brass-corner brass-corner--br" aria-hidden="true"></span>
+
+            <!-- Satin vertical ribbon tying the book cover -->
+            <div class="cover-ribbon" aria-hidden="true">
+              <div class="ribbon-bow">
+                <span class="bow-loop bow-loop--left"></span>
+                <span class="bow-loop bow-loop--right"></span>
+                <span class="bow-knot"></span>
+              </div>
+            </div>
+
+            <!-- Hanging Christmas ornaments on thin gold cords -->
+            <div class="cover-ornaments" aria-hidden="true">
+              <div class="ornament ornament--left">
+                <span class="ornament-cord"></span>
+                <span class="ornament-cap"></span>
+                <span class="ornament-bauble ornament-bauble--gold"></span>
+              </div>
+              <div class="ornament ornament--right">
+                <span class="ornament-cord"></span>
+                <span class="ornament-cap"></span>
+                <span class="ornament-bauble ornament-bauble--pine"></span>
+              </div>
+            </div>
+
+            <!-- Gold-embossed filigree border -->
+            <div class="cover-frame">
+              <!-- Top pine garland & golden star -->
+              <svg class="cover-garland cover-garland--top" viewBox="0 0 360 76" fill="none" aria-hidden="true">
+                <path d="M24,42 Q98,14 180,30 Q262,14 336,42" stroke="#2f5d42" stroke-width="3.2" stroke-linecap="round"/>
+                <g stroke="#3e7855" stroke-width="2" stroke-linecap="round">
+                  <path d="M46,36 L34,20"/><path d="M46,36 L40,52"/>
+                  <path d="M74,28 L64,12"/><path d="M74,28 L72,46"/>
+                  <path d="M104,24 L96,8"/><path d="M104,24 L106,40"/>
+                  <path d="M134,25 L128,10"/><path d="M134,25 L138,40"/>
+                  <path d="M226,25 L232,10"/><path d="M226,25 L222,40"/>
+                  <path d="M256,24 L264,8"/><path d="M256,24 L254,40"/>
+                  <path d="M286,28 L296,12"/><path d="M286,28 L288,46"/>
+                  <path d="M314,36 L326,20"/><path d="M314,36 L320,52"/>
+                </g>
+                <!-- Center glowing Bethlehem star -->
+                <g class="star-twinkle">
+                  <path d="M180,2 L184.5,21 L202,26 L184.5,31 L180,50 L175.5,31 L158,26 L175.5,21 Z" fill="#f2d98d"/>
+                  <path d="M180,10 L182,24 L194,26 L182,28 L180,42 L178,28 L166,26 L178,24 Z" fill="#fff7da"/>
+                </g>
+                <!-- Tiny golden snow stars -->
+                <circle cx="90" cy="48" r="2.2" fill="#e5c87b"/>
+                <circle cx="270" cy="48" r="2.2" fill="#e5c87b"/>
+                <path d="M126,56 L128,60 L132,62 L128,64 L126,68 L124,64 L120,62 L124,60 Z" fill="#f0d78c" opacity="0.85"/>
+                <path d="M234,56 L236,60 L240,62 L236,64 L234,68 L232,64 L228,62 L232,60 Z" fill="#f0d78c" opacity="0.85"/>
+                <!-- Holly berries -->
+                <circle cx="102" cy="24" r="3.4" fill="#b43242"/>
+                <circle cx="109" cy="22" r="2.8" fill="#d14b5b"/>
+                <circle cx="258" cy="24" r="3.4" fill="#b43242"/>
+                <circle cx="251" cy="22" r="2.8" fill="#d14b5b"/>
+              </svg>
+
+              <p class="cover-edition">December 25 · Special Keepsake Edition</p>
+
+              <div class="cover-title-wrap">
+                <h1 class="cover-title">A Little Christmas Story For You</h1>
+              </div>
+
+              <div class="gold-rule" aria-hidden="true">
+                <span class="gold-rule__line"></span>
+                <svg class="gold-rule__heart" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span class="gold-rule__line"></span>
+              </div>
+
+              <p class="cover-subtitle">A special letter written with love.</p>
+
+              <div class="cover-action">
+                <label class="open-book-btn" for="page-ch1">
+                  <span class="open-book-btn__seal" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                  </span>
+                  <span class="open-book-btn__text">Open the Book</span>
+                  <span class="open-book-btn__arrow" aria-hidden="true">→</span>
+                </label>
+              </div>
+
+              <!-- Bottom subtle pine & heart crest -->
+              <svg class="cover-garland cover-garland--bottom" viewBox="0 0 320 44" fill="none" aria-hidden="true">
+                <path d="M40,22 Q104,34 160,22 Q216,34 280,22" stroke="#c8a252" stroke-width="1.3" opacity="0.7"/>
+                <path d="M160,8 L163,16 L171,19 L163,22 L160,30 L157,22 L149,19 L157,16 Z" fill="#e6c879"/>
+                <circle cx="118" cy="26" r="2.2" fill="#d4af5f" opacity="0.8"/>
+                <circle cx="202" cy="26" r="2.2" fill="#d4af5f" opacity="0.8"/>
+                <circle cx="72" cy="24" r="1.6" fill="#f0d78c" opacity="0.65"/>
+                <circle cx="248" cy="24" r="1.6" fill="#f0d78c" opacity="0.65"/>
+              </svg>
+
+              <p class="cover-gift-tag">Wrapped &amp; Kept For My Favorite Person</p>
+            </div>
+          </div>
+
+          <!-- BACK: Chapter I Left Page (Illuminated Christmas Frontispiece) -->
+          <div class="face face--back page-face page-face--left parchment parchment--christmas">
+            <div class="parchment-border">
+              <div class="folio-header">
+                <span>Chapter I</span>
+                <span>Winter Frontispiece</span>
+              </div>
+
+              <div class="frontispiece">
+                <!-- Illustrated Vintage Christmas Wreath Medallion -->
+                <svg class="wreath-svg" viewBox="0 0 260 260" fill="none" role="img" aria-label="Illustrated vintage Christmas wreath with golden star and holly berries">
+                  <!-- Soft warm radial halo -->
+                  <circle cx="130" cy="130" r="108" fill="url(#wreathGlow)"/>
+                  <defs>
+                    <radialGradient id="wreathGlow" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#e5c87b" stop-opacity="0.3"/>
+                      <stop offset="70%" stop-color="#e5c87b" stop-opacity="0.06"/>
+                      <stop offset="100%" stop-color="#e5c87b" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <!-- Outer decorative gold ring -->
+                  <circle cx="130" cy="130" r="96" stroke="#b38c3c" stroke-width="1" stroke-dasharray="3 5" opacity="0.65"/>
+                  <circle cx="130" cy="130" r="80" stroke="#1e4430" stroke-width="9" opacity="0.88"/>
+                  <circle cx="130" cy="130" r="79" stroke="#2f6647" stroke-width="4" stroke-dasharray="14 8" opacity="0.8"/>
+
+                  <!-- Wreath pine sprigs -->
+                  <g stroke="#1b3e2b" stroke-width="2.4" stroke-linecap="round">
+                    <path d="M130,49 L114,34"/><path d="M130,49 L146,34"/>
+                    <path d="M168,58 L162,38"/><path d="M168,58 L188,52"/>
+                    <path d="M198,86 L202,68"/><path d="M198,86 L218,88"/>
+                    <path d="M210,126 L224,114"/><path d="M210,126 L224,138"/>
+                    <path d="M198,166 L218,168"/><path d="M198,166 L204,186"/>
+                    <path d="M168,196 L186,204"/><path d="M168,196 L160,216"/>
+                    <path d="M130,210 L144,224"/><path d="M130,210 L116,224"/>
+                    <path d="M92,196 L100,216"/><path d="M92,196 L74,204"/>
+                    <path d="M62,166 L56,186"/><path d="M62,166 L42,168"/>
+                    <path d="M50,126 L36,138"/><path d="M50,126 L36,114"/>
+                    <path d="M62,86 L42,88"/><path d="M62,86 L58,68"/>
+                    <path d="M92,58 L72,52"/><path d="M92,58 L98,38"/>
+                  </g>
+
+                  <!-- Holly berry clusters -->
+                  <g fill="#7d1c29">
+                    <circle cx="176" cy="64" r="5"/><circle cx="184" cy="70" r="4.2"/><circle cx="172" cy="73" r="4"/>
+                    <circle cx="76" cy="186" r="5"/><circle cx="84" cy="193" r="4.2"/><circle cx="86" cy="182" r="4"/>
+                    <circle cx="206" cy="134" r="4.5"/><circle cx="200" cy="144" r="4"/>
+                    <circle cx="52" cy="118" r="4.5"/><circle cx="59" cy="109" r="4"/>
+                  </g>
+                  <!-- Golden berry highlights -->
+                  <g fill="#cfa851">
+                    <circle cx="102" cy="54" r="3.6"/><circle cx="158" cy="204" r="3.6"/>
+                    <circle cx="198" cy="102" r="3"/><circle cx="60" cy="150" r="3"/>
+                  </g>
+
+                  <!-- Top burgundy bow -->
+                  <path d="M130,50 C112,34 88,36 96,54 C102,66 122,60 130,52 Z" fill="#7d1c29"/>
+                  <path d="M130,50 C148,34 172,36 164,54 C158,66 138,60 130,52 Z" fill="#681621"/>
+                  <path d="M126,56 L112,86 L122,82 L129,60 Z" fill="#7d1c29"/>
+                  <path d="M134,56 L148,86 L138,82 L131,60 Z" fill="#5e131d"/>
+                  <circle cx="130" cy="52" r="6" fill="#9b2738"/>
+
+                  <!-- Center delicate script / date -->
+                  <path d="M130,96 L133,108 L144,111 L133,114 L130,126 L127,114 L116,111 L127,108 Z" fill="#c79e43"/>
+                  <text x="130" y="148" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="19" font-weight="600" fill="#4f1620" letter-spacing="3">DEC 25</text>
+                  <line x1="100" y1="158" x2="160" y2="158" stroke="#b99342" stroke-width="1"/>
+                  <text x="130" y="176" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="13" font-style="italic" fill="#5b402c" letter-spacing="1.2">Christmas &amp; Us</text>
+                </svg>
+
+                <blockquote class="epigraph">
+                  “No matter how many miles sit between us tonight,<br>
+                  none of the Christmas lights shine as warmly as your voice in my heart.”
+                </blockquote>
+
+                <div class="ex-libris">
+                  <span class="ex-libris__label">EX LIBRIS · A GIFT FOR</span>
+                  <span class="ex-libris__name">Stephanie</span>
+                  <span class="ex-libris__meta">Kept between velvet &amp; gold · Chapter I of II</span>
+                </div>
+              </div>
+
+              <div class="folio-footer">
+                <label class="page-link page-link--quiet" for="page-cover">← Back to Cover</label>
+                <span class="page-number">i</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             LEAF 2: Chapter I Right (Christmas Letter) + Chapter II Left (Monthsary Plate)
+             When #page-ch1 is checked, Leaf 2 stays on the right side (0deg).
+             When #page-ch2 or #page-finale is checked, Leaf 2 flips left (-180deg)!
+             ================================================================ -->
+        <section class="leaf leaf--ch1" aria-label="Chapter I: Christmas Greeting Letter and Chapter II Keepsake Plate">
+          <!-- FRONT: Chapter I — Merry Christmas Letter -->
+          <div class="face face--front page-face page-face--right parchment parchment--christmas">
+            <div class="parchment-border">
+              <div class="folio-header">
+                <span>December Twenty-Fifth</span>
+                <span>A Christmas Letter</span>
+              </div>
+
+              <!-- Vintage wax seal in the top-right corner -->
+              <div class="wax-seal wax-seal--burgundy" aria-hidden="true">
+                <span class="wax-seal__inner">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L14.1 8.9L21 11L14.1 13.1L12 20L9.9 13.1L3 11L9.9 8.9L12 2Z"/>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="letter-scroll">
+                <p class="chapter-kicker">Chapter One</p>
+                <h2 class="chapter-heading chapter-heading--christmas">Merry Christmas, My Love</h2>
+                <div class="chapter-divider" aria-hidden="true">
+                  <span></span><span class="diamond"></span><span></span>
+                </div>
+
+                <p class="letter-salutation">My Dearest Love,</p>
+
+                <div class="letter-body">
+                  <p class="drop-cap">Even with miles sitting between us this December, you are still the very first place my heart runs when the world slows down. Spending Christmas apart is never easy, yet somehow you still make every quiet evening glow just by being a call, a laugh, and a goodnight message away.</p>
+
+                  <p>Thank you for loving me steadily across the distance—for the late-night talks that make the miles disappear, the patience you offer on busy days, and the comfort of knowing my favorite person is looking up at the very same December sky.</p>
+
+                  <p>This Christmas, I am not wishing for anything wrapped beneath a tree. I am simply wishing for the day there is no screen between our smiles and no countdown left before I finally hold you close.</p>
+
+                  <p>Until that day comes, please feel my warmest hug in every word of this letter. May your holiday be cozy, bright, and full of peace—and know that across every single mile, my whole heart is right there with you.</p>
+                </div>
+
+                <div class="letter-signoff">
+                  <p class="signoff-lead">With all my warmth and devotion,</p>
+                  <p class="signoff-script">Gerson</p>
+                  <p class="signoff-postscript">P.S. Turn the page—our story has one more chapter for today.</p>
+                </div>
+              </div>
+
+              <div class="folio-footer">
+                <span class="page-number">01</span>
+                <label class="page-turn-btn page-turn-btn--christmas" for="page-ch2">
+                  <span>Turn to Chapter II</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACK: Chapter II Left Page (Monthsary Keepsake Plate) -->
+          <div class="face face--back page-face page-face--left parchment parchment--monthsary">
+            <div class="parchment-border parchment-border--botanical">
+              <div class="folio-header folio-header--pine">
+                <span>Chapter II</span>
+                <span>Keepsake Plate</span>
+              </div>
+
+              <div class="monthsary-plate">
+                <!-- Twin-heart botanical crest -->
+                <svg class="crest-svg" viewBox="0 0 240 160" fill="none" role="img" aria-label="Botanical pine crest with twin intertwined hearts">
+                  <path d="M22,126 C56,118 82,92 120,118 C158,92 184,118 218,126" stroke="#244e37" stroke-width="2" stroke-linecap="round"/>
+                  <g stroke="#2f6647" stroke-width="1.8" stroke-linecap="round">
+                    <path d="M44,120 L38,104"/><path d="M58,116 L54,96"/><path d="M76,108 L70,88"/>
+                    <path d="M196,120 L202,104"/><path d="M182,116 L186,96"/><path d="M164,108 L170,88"/>
+                  </g>
+                  <!-- Delicate olive/pine leaves -->
+                  <ellipse cx="48" cy="112" rx="10" ry="4" transform="rotate(-38 48 112)" fill="#2d5a40" opacity="0.72"/>
+                  <ellipse cx="68" cy="100" rx="10" ry="4" transform="rotate(-48 68 100)" fill="#1f4430" opacity="0.75"/>
+                  <ellipse cx="192" cy="112" rx="10" ry="4" transform="rotate(38 192 112)" fill="#2d5a40" opacity="0.72"/>
+                  <ellipse cx="172" cy="100" rx="10" ry="4" transform="rotate(48 172 100)" fill="#1f4430" opacity="0.75"/>
+                  <!-- Soft twin hearts -->
+                  <path d="M108,82 C108,82 78,63 78,44 C78,33 87,26 97,26 C103,26 108,30 111,35 C114,30 119,26 125,26 C135,26 144,33 144,44 C144,63 114,82 108,82 Z" fill="none" stroke="#9e7b31" stroke-width="2"/>
+                  <path d="M132,90 C132,90 105,73 105,56 C105,46 113,39 122,39 C127,39 132,43 135,47 C138,43 143,39 148,39 C157,39 165,46 165,56 C165,73 138,90 132,90 Z" fill="#8b3a47" fill-opacity="0.16" stroke="#7d2e3a" stroke-width="1.8"/>
+                  <!-- Tiny gold stars -->
+                  <circle cx="120" cy="16" r="2.2" fill="#cfa851"/>
+                  <circle cx="64" cy="54" r="1.8" fill="#cfa851" opacity="0.8"/>
+                  <circle cx="176" cy="54" r="1.8" fill="#cfa851" opacity="0.8"/>
+                  <!-- Berries -->
+                  <circle cx="120" cy="118" r="4" fill="#8b2635"/>
+                  <circle cx="111" cy="124" r="3.4" fill="#6f1d29"/>
+                  <circle cx="129" cy="124" r="3.4" fill="#a43445"/>
+                  <text x="120" y="148" text-anchor="middle" font-family="'Playfair Display', Georgia, serif" font-size="13" letter-spacing="4" fill="#1d3c2b">XII · XXV</text>
+                </svg>
+
+                <p class="plate-title">215 Days · Since May 25, 2026</p>
+                <p class="plate-caption">Seven months, countless miles, and 215 days of choosing each other—no matter how far apart we stand.</p>
+
+                <ul class="keepsake-notes" aria-label="What I treasure most about us">
+                  <li>
+                    <span class="keepsake-notes__mark" aria-hidden="true">✦</span>
+                    <div>
+                      <strong>Miles turned into meaning</strong>
+                      <span>Proving every day that distance can never shrink a love that is real.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="keepsake-notes__mark" aria-hidden="true">✦</span>
+                    <div>
+                      <strong>Our calls &amp; late-night talks</strong>
+                      <span>Turning small screens and tired nights into my favorite place to be.</span>
+                    </div>
+                  </li>
+                  <li>
+                    <span class="keepsake-notes__mark" aria-hidden="true">✦</span>
+                    <div>
+                      <strong>Counting down to you</strong>
+                      <span>Knowing every passing 25th brings us one step closer to closing the gap.</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="folio-footer">
+                <label class="page-link page-link--pine" for="page-ch1">← Christmas Letter</label>
+                <span class="page-number">ii</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             LEAF 3: Chapter II Right (Monthsary Letter) + Final Page Left (Closing Art)
+             When #page-ch2 is checked, Leaf 3 stays on the right side (0deg).
+             When #page-finale is checked, Leaf 3 flips left (-180deg)!
+             ================================================================ -->
+        <section class="leaf leaf--ch2" aria-label="Chapter II: Monthsary Letter and Final Keepsake Artwork">
+          <!-- FRONT: Chapter II — Happy Monthsary Letter -->
+          <div class="face face--front page-face page-face--right parchment parchment--monthsary">
+            <div class="parchment-border parchment-border--botanical">
+              <div class="folio-header folio-header--pine">
+                <span>Our Anniversary</span>
+                <span>Happy Monthsary</span>
+              </div>
+
+              <!-- Muted antique-pine / rose wax seal -->
+              <div class="wax-seal wax-seal--pine" aria-hidden="true">
+                <span class="wax-seal__inner">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                  </svg>
+                </span>
+              </div>
+
+              <div class="letter-scroll">
+                <p class="chapter-kicker chapter-kicker--pine">Chapter Two</p>
+                <h2 class="chapter-heading chapter-heading--pine">Happy Monthsary, My Love</h2>
+                <div class="chapter-divider chapter-divider--pine" aria-hidden="true">
+                  <span></span><span class="diamond"></span><span></span>
+                </div>
+
+                <p class="letter-salutation letter-salutation--pine">To My Favorite Person,</p>
+
+                <div class="letter-body letter-body--monthsary">
+                  <p class="drop-cap drop-cap--pine">As if Christmas were not already magical enough, the twenty-fifth also marks another month of us—215 days since May 25, 2026. Loving you from a distance has taught me that home is not a place on a map; it is wherever your heart is waiting for mine.</p>
+
+                  <p>Thank you for choosing us through the quiet days, the waiting, and the moments we wished we could reach through the screen. I am deeply grateful for your honesty, your patience, and the effortless happiness your voice brings into every single one of my days.</p>
+
+                  <p>My commitment to you does not bend with the miles. I want to keep showing up for you, listening closely, reassuring you gently, and loving you unconditionally—not only while we wait, but for every chapter after the distance is finally gone.</p>
+
+                  <p>Happy Monthsary and happy 215 days, my love. You are worth every mile, every countdown, and every single tomorrow.</p>
+                </div>
+
+                <div class="letter-signoff">
+                  <p class="signoff-lead signoff-lead--pine">Always choosing you,</p>
+                  <p class="signoff-script signoff-script--pine">Gerson</p>
+                </div>
+              </div>
+
+              <div class="folio-footer">
+                <span class="page-number">02</span>
+                <label class="page-turn-btn page-turn-btn--pine" for="page-finale">
+                  <span>Turn to the Final Page</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- BACK: Final Spread Left Page (Starlight Keepsake Dedication) -->
+          <div class="face face--back page-face page-face--left finale-face finale-face--left">
+            <div class="finale-glow-orb" aria-hidden="true"></div>
+            <div class="finale-sparkles" aria-hidden="true">
+              <span class="sparkle s1"></span>
+              <span class="sparkle s2"></span>
+              <span class="sparkle s3"></span>
+              <span class="sparkle s4"></span>
+              <span class="sparkle s5"></span>
+              <span class="sparkle s6"></span>
+              <span class="sparkle s7"></span>
+              <span class="sparkle s8"></span>
+            </div>
+
+            <div class="finale-border">
+              <div class="folio-header folio-header--gold">
+                <span>Epilogue</span>
+                <span>December 25</span>
+              </div>
+
+              <div class="finale-art-wrap">
+                <!-- Glowing animated starlight ornament centerpiece -->
+                <svg class="finale-star-svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="Glowing golden Christmas star framed by pine boughs and gentle hearts">
+                  <defs>
+                    <radialGradient id="starAura" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#f6e2a1" stop-opacity="0.55"/>
+                      <stop offset="45%" stop-color="#d4af5f" stop-opacity="0.18"/>
+                      <stop offset="100%" stop-color="#d4af5f" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <circle cx="120" cy="116" r="102" fill="url(#starAura)"/>
+                  <!-- Orbiting fine gold rings -->
+                  <circle cx="120" cy="116" r="78" stroke="#d4af5f" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.6"/>
+                  <circle cx="120" cy="116" r="64" stroke="#f0d78c" stroke-width="0.7" opacity="0.4"/>
+                  <!-- Radiating golden starlight -->
+                  <g class="star-pulse">
+                    <path d="M120,24 L132,96 L204,116 L132,136 L120,208 L108,136 L36,116 L108,96 Z" fill="#e9cb76" opacity="0.95"/>
+                    <path d="M120,56 L128,104 L176,116 L128,128 L120,176 L112,128 L64,116 L112,104 Z" fill="#fff5d2"/>
+                    <path d="M120,66 L126,109 L169,116 L126,123 L120,166 L114,123 L71,116 L114,109 Z" fill="#ffffff" opacity="0.65"/>
+                  </g>
+                  <!-- Corner diamond glints -->
+                  <path d="M72,68 L74.5,75.5 L82,78 L74.5,80.5 L72,88 L69.5,80.5 L62,78 L69.5,75.5 Z" fill="#f2d98d"/>
+                  <path d="M168,144 L170.5,151.5 L178,154 L170.5,156.5 L168,164 L165.5,156.5 L158,154 L165.5,151.5 Z" fill="#f2d98d"/>
+                  <circle cx="166" cy="70" r="2.6" fill="#fff3c9"/>
+                  <circle cx="74" cy="154" r="2.6" fill="#fff3c9"/>
+                </svg>
+
+                <p class="finale-verse">
+                  215 days beneath the same sky—<br>
+                  miles apart for now,<br>
+                  but never a heartbeat away.
+                </p>
+
+                <p class="finale-date-stamp">✦ &nbsp; May 25, 2026 – December 25 &nbsp; ✦</p>
+              </div>
+
+              <div class="folio-footer folio-footer--gold">
+                <label class="page-link page-link--gold" for="page-ch2">← Monthsary Letter</label>
+                <span class="page-number page-number--gold">iii</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             BASE RIGHT PAGE: Final Surprise Closing Page
+             Revealed when Leaf 3 flips left (#page-finale:checked)
+             ================================================================ -->
+        <section class="finale-backboard finale-face finale-face--right" aria-label="Final Surprise Message">
+          <div class="finale-border finale-border--right">
+            <div class="folio-header folio-header--gold">
+              <span>Final Surprise</span>
+              <span>The End · &amp; Every Beginning</span>
+            </div>
+
+            <div class="finale-content">
+              <div class="finale-ornament-line" aria-hidden="true">
+                <span></span>
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <span></span>
+              </div>
+
+              <h2 class="finale-message">
+                Merry Christmas and Happy Monthsary, My Love. You're my favorite gift, today and always.&nbsp;<span class="finale-heart" aria-label="love">❤️</span>
+              </h2>
+
+              <p class="finale-subnote">Thank you for being the loveliest story I have ever lived.</p>
+
+              <!-- CSS-only Interactive Keepsake Wax-Sealed Envelope Surprise -->
+              <div class="keepsake-envelope-wrap">
+                <input class="sr-only keepsake-checkbox" type="checkbox" id="keepsake-toggle">
+                <label class="keepsake-envelope" for="keepsake-toggle">
+                  <span class="envelope-prompt">
+                    <span class="envelope-seal" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                      </svg>
+                    </span>
+                    <span class="envelope-label">Tap to open one last promise</span>
+                  </span>
+                  <span class="envelope-note">
+                    <span class="envelope-note__title">A Little Christmas Promise</span>
+                    <span class="envelope-note__body">Until the distance turns into zero, I am yours across every mile—counting down to the day we finally spend a Christmas side by side, hand in hand.</span>
+                    <span class="envelope-note__close">Fold note away</span>
+                  </span>
+                </label>
+              </div>
+            </div>
+
+            <div class="folio-footer folio-footer--gold">
+              <span class="page-number page-number--gold">03</span>
+              <label class="page-turn-btn page-turn-btn--gold" for="page-cover">
+                <span>Read Again</span>
+                <span class="btn-arrow" aria-hidden="true">↺</span>
+              </label>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="footer-whisper">Handcrafted with love for December 25 · No ribbons harmed in the making</p>
+  </main>
+</body>
+</html>
