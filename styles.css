@@ -864,6 +864,8 @@ body {
 /* Running headers & footers */
 .folio-header,
 .folio-footer {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -956,13 +958,17 @@ body {
 /* Chapter I Left Frontispiece */
 .frontispiece {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 14px;
   text-align: center;
   padding: 6px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(158, 123, 49, 0.4) transparent;
 }
 
 .wreath-svg {
@@ -1014,76 +1020,84 @@ body {
 /* Chapter II Left Keepsake Plate */
 .monthsary-plate {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 9px;
   text-align: center;
   padding: 4px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(36, 78, 55, 0.38) transparent;
 }
 
 .crest-svg {
-  width: min(100%, 230px);
+  width: min(100%, 184px);
   height: auto;
+  flex-shrink: 0;
 }
 
 .plate-title {
   font-family: var(--font-display);
-  font-size: 1.32rem;
+  font-size: 1.24rem;
   font-weight: 600;
   color: var(--ink-pine);
   letter-spacing: 0.02em;
+  line-height: 1.2;
 }
 
 .plate-caption {
-  font-size: 0.96rem;
+  font-size: 0.92rem;
   font-style: italic;
-  line-height: 1.5;
+  line-height: 1.4;
   color: var(--ink-sepia);
-  max-width: 34ch;
+  max-width: 36ch;
 }
 
 .keepsake-notes {
   list-style: none;
   width: 100%;
-  max-width: 340px;
+  max-width: 356px;
   text-align: left;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  margin-top: 4px;
-  padding: 14px 16px;
+  gap: 7px;
+  margin-top: 2px;
+  padding: 10px 14px;
   background: rgba(255, 250, 240, 0.36);
   border: 1px solid rgba(36, 78, 55, 0.14);
   border-left: 3px solid var(--pine-mid);
   border-radius: 0 4px 4px 0;
+  flex-shrink: 0;
 }
 
 .keepsake-notes li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 9px;
 }
 
 .keepsake-notes__mark {
   color: var(--gold-antique);
-  font-size: 0.8rem;
-  margin-top: 3px;
+  font-size: 0.78rem;
+  margin-top: 2px;
   flex-shrink: 0;
 }
 
 .keepsake-notes strong {
   display: block;
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
+  line-height: 1.25;
   color: var(--ink-pine);
 }
 
 .keepsake-notes span:last-child {
   display: block;
-  font-size: 0.9rem;
-  line-height: 1.38;
+  font-size: 0.85rem;
+  line-height: 1.32;
   color: var(--ink-sepia);
 }
 
@@ -1438,6 +1452,8 @@ body {
 
 .finale-art-wrap {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1480,6 +1496,8 @@ body {
 
 .finale-content {
   flex: 1;
+  min-height: 0;
+  overflow-y: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
